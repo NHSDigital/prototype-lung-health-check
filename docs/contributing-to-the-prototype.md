@@ -92,10 +92,12 @@ If you are not using Visual Studio Code:
 3. Open the files you need to edit in your preferred editor.
 4. Save the files you changed.
 
-For content changes, you may often work in files such as:
+Each area has its own `index.html` page. To find the existing questionnaires,
+open `app`, then `views`, then `risk-assessment`.
+For example, the content for version 4.4 is in these files.
 
-- `app/prototype_v4_3/data/questions.yaml`
-- `app/prototype_v4_3/data/pages.yaml`
+- `app/views/risk-assessment/v4_4/data/questions.yaml`
+- `app/views/risk-assessment/v4_4/data/pages.yaml`
 
 Check with the team if you are not sure which version of the prototype or which file to change.
 

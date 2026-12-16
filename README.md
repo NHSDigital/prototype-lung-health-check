@@ -1,30 +1,59 @@
-# Check if you need a lung scan prototype
+# Lung cancer screening prototypes
 
-A digital questionnaire prototype for lung cancer screening eligibility and risk
-assessment, built with the NHS prototype kit.
+This project uses the NHS prototype kit to explore different approaches to
+lung cancer screening. Open `/` to choose an area.
 
-The prototype explores whether people can complete parts of the lung cancer
+| Area | URL | Status |
+| --- | --- | --- |
+| [Risk assessment](app/views/risk-assessment) | `/risk-assessment` | Versions 1 to 4.4 available |
+| [Eligibility checker](app/views/eligibility-checker) | `/eligibility-checker` | Planned |
+| [Early risk identification](app/views/early-risk-identification) | `/early-risk-identification` | Planned |
+
+Each area has its own folder under `app/views/` with an `index.html` landing page.
+
+Version URLs match their folder names. For example, both
+`/prototype_v4_4/start-page` and `/risk-assessment/prototype_v4_4/start-page`
+redirect to `/risk-assessment/v4_4/start-page`.
+
+## Adding a prototype
+
+1. Create a version folder in the relevant area, such as
+   `app/views/eligibility-checker/v1/`. Each area can number its versions
+   independently.
+2. Keep the version's views, data, controllers and documentation together.
+   The kit can serve HTML files directly. For custom routes, mount the
+   version router at `/v1` in the area's `routes.js`, following
+   [the risk assessment example](app/views/risk-assessment/routes.js).
+3. When adding an area's first router, mount it in [app/routes.js](app/routes.js)
+   at the area's URL. Define routes relative to the version, such as
+   `/start-page`. Include the area and version in links and redirects.
+4. Link the start page from the area's `index.html` and update the status on
+   [the home page](app/views/index.html). Run `npm test` and update the
+   navigation tests as the area develops.
+
+Keep shared layouts in `app/views/layouts/`, assets in `app/assets/` and
+reusable helpers in `app/lib/`.
+
+## Current risk assessment prototype
+
+**Version 4.4** explores whether people can complete parts of the lung cancer
 screening questionnaire online instead of completing the whole assessment by
 phone.
 
-## Current prototype
-
-The latest version is **prototype v4.4**.
-
-- Start page: `/prototype_v4_4/start-page`
-- Page index: `/prototype_v4_4/page-index`
+- Start page: `/risk-assessment/v4_4/start-page`
+- Page index: `/risk-assessment/v4_4/page-index`
 - Last updated in the prototype index: 9 July 2026
 
 The app also keeps earlier versions available for comparison and research
 review:
 
-- `prototype_v4_3`
-- `prototype_v4_2`
-- `prototype_v4_1`
-- `prototype_v4`
-- `prototype_v3`
-- `prototype_v2`
-- `prototype_v1`
+- `v4_3`
+- `v4_2`
+- `v4_1`
+- `v4`
+- `v3`
+- `v2`
+- `v1`
 
 ## What v4.4 includes
 
@@ -46,22 +75,22 @@ Prototype v4.4 includes:
 - 404, 500 and 503 error pages
 
 The v4.4 flow is documented in
-[`app/prototype_v4_4/docs/question-flow.md`](app/prototype_v4_4/docs/question-flow.md).
+[`app/views/risk-assessment/v4_4/docs/question-flow.md`](app/views/risk-assessment/v4_4/docs/question-flow.md).
 
 ## Content and data
 
 Prototype v4.4 uses YAML-backed content for most standard question pages:
 
-- `app/prototype_v4_4/data/questions.yaml` for reusable question controls
-- `app/prototype_v4_4/data/pages.yaml` for page composition
-- `app/prototype_v4_4/data/tobacco.yaml` for tobacco-specific content and
+- `app/views/risk-assessment/v4_4/data/questions.yaml` for reusable question controls
+- `app/views/risk-assessment/v4_4/data/pages.yaml` for page composition
+- `app/views/risk-assessment/v4_4/data/tobacco.yaml` for tobacco-specific content and
   repeated tobacco sub-flows
 
 The YAML content hot-reloads while the app is running. If invalid YAML is saved,
 the next request can fail until the file is fixed.
 
 Version-specific documentation is in
-[`app/prototype_v4_4/docs`](app/prototype_v4_4/docs).
+[`app/views/risk-assessment/v4_4/docs`](app/views/risk-assessment/v4_4/docs).
 
 Shared project documentation is in [`docs`](docs), including:
 
@@ -75,10 +104,15 @@ Shared project documentation is in [`docs`](docs), including:
 The repository includes shared prototype-only `LLPv2` and `PLCOm2012` calculator
 modules in `app/lib/risk-calculators`.
 
-These modules are not currently wired into the v4.4 journey to decide whether a
-person is high risk or low risk. The next implementation step is an adapter that
-maps prototype session answers to calculator inputs and owns thresholds, missing
-answer handling, cigarette-equivalent mapping and result page routing.
+Risk assessment versions 4.1 to 4.4 use the
+[shared adapter](docs/risk-assessment-calculator-adapters.md) to convert
+questionnaire answers into calculator inputs. When the required inputs are
+available, [the risk summary](app/lib/risk-summary.js) runs the calculators
+and applies the prototype thresholds.
+
+Set `RISK_SUMMARY_DEBUG=true` to display the summary on the page. In v4.4,
+the `risk=high` query parameter controls the high-risk confirmation content.
+The calculated summary does not select the confirmation content.
 
 Calculator results are not clinically signed off and must not be used to make
 clinical decisions.
@@ -112,6 +146,7 @@ PHASE_BANNER_TAG_CLASSES="nhsuk-tag--blue"
 ## Useful commands
 
 ```bash
+npm test
 npm run lint:markdown
 npm run lint:scripts
 npm run lint:styles

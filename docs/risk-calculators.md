@@ -251,13 +251,11 @@ The implementation uses:
 
 If the team agrees a different source, update the calculator code and this page together.
 
-## Prototype adapters
+## Risk assessment adapter
 
-The v4 session-answer adapter is documented in
-`docs/prototype-v4-calculator-adapters.md`.
-
-The adapter sits outside the calculator modules. This keeps the formula code
-reusable across the v4 prototypes.
+The [risk assessment adapter](risk-assessment-calculator-adapters.md) converts
+session answers into calculator inputs. Keeping this mapping separate lets
+different questionnaires reuse the same calculator modules.
 
 The adapter owns:
 
