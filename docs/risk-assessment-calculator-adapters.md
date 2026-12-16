@@ -1,14 +1,13 @@
-# Prototype v4 calculator adapters
+# Risk assessment calculator adapters
 
-The shared v4 adapter code is in:
+Risk assessment versions 4.1 to 4.4 share three modules.
 
-- `app/lib/measurements.js`
-- `app/lib/tobacco-calculator-adapter.js`
-- `app/lib/prototype-v4-calculator-adapter.js`
+- [measurements.js](../app/lib/measurements.js) derives age and BMI.
+- [tobacco-calculator-adapter.js](../app/lib/tobacco-calculator-adapter.js) converts smoking history into tobacco use estimates.
+- [risk-assessment-calculator-adapter.js](../app/lib/risk-assessment-calculator-adapter.js) maps questionnaire answers and derived values to calculator inputs.
 
-Each data-driven v4 prototype has a thin local export at
-`app/views/risk-assessment/v4_x/lib/calculator-adapter.js`, so prototype code can require
-`../lib/calculator-adapter`.
+Each version re-exports the shared adapter through its own
+`lib/calculator-adapter.js` file. See the [v4.4 example](../app/views/risk-assessment/v4_4/lib/calculator-adapter.js).
 
 The adapter converts `req.session.data.answers` into inputs for:
 

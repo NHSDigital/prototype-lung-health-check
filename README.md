@@ -104,10 +104,15 @@ Shared project documentation is in [`docs`](docs), including:
 The repository includes shared prototype-only `LLPv2` and `PLCOm2012` calculator
 modules in `app/lib/risk-calculators`.
 
-These modules are not currently wired into the v4.4 journey to decide whether a
-person is high risk or low risk. The next implementation step is an adapter that
-maps prototype session answers to calculator inputs and owns thresholds, missing
-answer handling, cigarette-equivalent mapping and result page routing.
+Risk assessment versions 4.1 to 4.4 use the
+[shared adapter](docs/risk-assessment-calculator-adapters.md) to convert
+questionnaire answers into calculator inputs. When the required inputs are
+available, [the risk summary](app/lib/risk-summary.js) runs the calculators
+and applies the prototype thresholds.
+
+Set `RISK_SUMMARY_DEBUG=true` to display the summary on the page. In v4.4,
+the `risk=high` query parameter controls the high-risk confirmation content.
+The calculated summary does not select the confirmation content.
 
 Calculator results are not clinically signed off and must not be used to make
 clinical decisions.

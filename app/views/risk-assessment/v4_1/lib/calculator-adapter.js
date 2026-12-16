@@ -1,1 +1,1 @@
-module.exports = require('../../../../lib/prototype-v4-calculator-adapter')
+module.exports = require('../../../../lib/risk-assessment-calculator-adapter')
