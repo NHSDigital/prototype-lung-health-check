@@ -1,6 +1,5 @@
-@import "nhsuk-frontend/dist/nhsuk";
-
-@import "core/markdown";
+@use "nhsuk-frontend/dist/nhsuk" as *;
+@use "core/markdown";
 
 .nhsuk-summary-list__row {
   border-bottom: 1px solid #d8dde0;

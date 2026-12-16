@@ -1,5 +1,7 @@
+@use "nhsuk-frontend/dist/nhsuk" as *;
+
 .app-markdown {
-	@include nhsuk-font($size: false);
+  @include nhsuk-font($size: false);
 
   h1:not([class]) {
     @extend %nhsuk-heading-l;
