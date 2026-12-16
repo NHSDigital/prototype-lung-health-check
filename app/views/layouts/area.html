@@ -1,0 +1,16 @@
+{% extends "layouts/home.html" %}
+
+{% block pageTitle %}{{ title }} - Lung cancer screening prototypes{% endblock %}
+
+{% block beforeContent %}
+  {{ backLink({ text: "All prototypes", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <h1>{{ title }}</h1>
+    {% block areaContent %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

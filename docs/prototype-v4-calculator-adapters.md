@@ -7,7 +7,7 @@ The shared v4 adapter code is in:
 - `app/lib/prototype-v4-calculator-adapter.js`
 
 Each data-driven v4 prototype has a thin local export at
-`app/prototype_v4_x/lib/calculator-adapter.js`, so prototype code can require
+`app/views/risk-assessment/v4_x/lib/calculator-adapter.js`, so prototype code can require
 `../lib/calculator-adapter`.
 
 The adapter converts `req.session.data.answers` into inputs for:

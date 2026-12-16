@@ -1,10 +1,10 @@
 # Project documentation
 
 This folder contains shared documentation and reference material for the
-Check if you need a lung scan prototype.
+[lung cancer screening prototypes](../README.md).
 
-For documentation that belongs to a specific prototype version, see the
-versioned folders under `app/prototype_v*/docs`.
+For documentation that belongs to a specific risk assessment version, see the
+versioned folders under `app/views/risk-assessment/v*/docs`.
 
 ## Contents
 

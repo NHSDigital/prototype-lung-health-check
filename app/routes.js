@@ -6,15 +6,22 @@ const router = express.Router()
 
 router.use('/assets/vendor/mermaid', express.static(path.join(__dirname, '..', 'node_modules', 'mermaid', 'dist')))
 
-router.use(require('./prototype_v1/routes'))
-router.use(require('./prototype_v2/routes'))
-router.use(require('./prototype_v3/routes'))
-router.use(require('./prototype_v4/routes'))
-router.use(require('./prototype_v4_1/routes'))
-router.use(require('./prototype_v4_2/routes'))
-router.use(require('./prototype_v4_3/routes'))
-router.use(require('./prototype_v4_4/routes'))
+router.use('/risk-assessment', require('./views/risk-assessment/routes'))
 
-// Add your routes here - above the module.exports line
+// Keep shared research links and form submissions from the old URLs working.
+const legacyVersion = /^\/(?:risk-assessment\/)?prototype_(v(?:[1-3]|4(?:_[1-4])?))(?=\/|$)/
+
+router.use(legacyVersion, (req, res) => {
+  const url = new URL(req.originalUrl, 'http://localhost')
+  url.pathname = url.pathname.replace(legacyVersion, '/risk-assessment/$1')
+
+  // Page index links can contain a second versioned URL for the chosen page.
+  const returnUrl = url.searchParams.get('returnUrl')
+  if (returnUrl && legacyVersion.test(returnUrl)) {
+    url.searchParams.set('returnUrl', returnUrl.replace(legacyVersion, '/risk-assessment/$1'))
+  }
+
+  res.redirect(307, url.pathname + url.search)
+})
 
 module.exports = router
