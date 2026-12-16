@@ -32,7 +32,8 @@ test('home links to all three areas and planned areas have no journeys', async (
     const html = await page('/' + area)
     assert.match(html, /href="\/"/)
     if (area !== 'risk-assessment') {
-      assert.match(html, /Planned/)
+      assert.doesNotMatch(html, />\s*Planned\s*</)
+      assert.match(html, /There is no prototype to try yet\./)
       assert.doesNotMatch(html, /\/risk-assessment\/v\d/)
     }
   }
