@@ -1,47 +1,50 @@
 name: Auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
 
     permissions:
       pull-requests: write
       contents: write
 
     steps:
-      - name: Approve and squash merge minor and patch updates
-        uses: actions/github-script@v9
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Approve and squash merge minor and patch updates
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
           script: |
             const pr = context.payload.pull_request;
-            const labels = pr.labels.map(l => l.name);
+            const pull = { ...context.repo, pull_number: pr.number };
 
-            // Mirror the original `target: minor` behaviour — skip major bumps
-            if (labels.includes('major')) {
-              console.log(`PR #${pr.number} is a major update — skipping.`);
-              return;
-            }
-
-            // Approve
+            // Only approve and merge the commit whose metadata was checked.
             await github.rest.pulls.createReview({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: pr.number,
+              ...pull,
+              commit_id: pr.head.sha,
               event: 'APPROVE'
             });
 
-            // Squash merge
-            await github.rest.pulls.merge({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              pull_number: pr.number,
+            const { data } = await github.rest.pulls.merge({
+              ...pull,
+              sha: pr.head.sha,
               merge_method: 'squash'
             });
 
-            console.log(`Merged PR #${pr.number}.`);
+            if (!data.merged) {
+              core.setFailed(data.message);
+            }
