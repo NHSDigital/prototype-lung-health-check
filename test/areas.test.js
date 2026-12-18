@@ -25,13 +25,17 @@ async function page (path) {
   return response.text()
 }
 
-test('home links to all three areas and planned areas have no journeys', async () => {
+test('home links to all three areas and only the eligibility checker is planned', async () => {
   const home = (await page('/')).split('<footer')[0]
   for (const area of ['risk-assessment', 'eligibility-checker', 'early-risk-identification']) {
     assert.ok(home.includes(`href="/${area}"`))
     const html = await page('/' + area)
     assert.match(html, /href="\/"/)
-    if (area !== 'risk-assessment') {
+    if (area === 'early-risk-identification') {
+      assert.match(html, /href="\/early-risk-identification\/v1\/start-page"/)
+      assert.doesNotMatch(html, /There is no prototype to try yet/)
+    }
+    if (area === 'eligibility-checker') {
       assert.doesNotMatch(html, />\s*Planned\s*</)
       assert.match(html, /There is no prototype to try yet\./)
       assert.doesNotMatch(html, /\/risk-assessment\/v\d/)

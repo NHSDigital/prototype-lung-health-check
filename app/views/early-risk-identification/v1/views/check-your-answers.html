@@ -1,0 +1,15 @@
+{% extends prototype.viewPath + "/layouts/main.html" %}
+{% set title = "Check your answers" %}
+
+{% block beforeContent %}
+  {{ backLink({ text: "Back", href: actions.back }) }}
+{% endblock %}
+
+{% block content %}
+  <h1>{{ title }}</h1>
+  {{ summaryList({ rows: rows }) }}
+  <form method="post" action="{{ prototype.path }}/check-your-answers">
+    {{ button({ text: "Submit" }) }}
+  </form>
+  <p><a href="{{ prototype.path }}/start-page">Cancel</a></p>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends prototype.viewPath + "/layouts/main.html" %}
+{% set title = page.heading.title %}
+
+{% block beforeContent %}
+  {{ backLink({ text: "Back", href: prototype.path + "/check-your-answers" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1>{{ title }}</h1>
+      {% if page.card %}
+        {% set detailsHtml %}
+          {{ insetText({ text: page.card.insetText }) }}
+          {% for section in page.card.sections %}
+            <h3 class="nhsuk-heading-m">{{ section.heading }}</h3>
+            {{ section.description | markdownToHtml | safe }}
+          {% endfor %}
+        {% endset %}
+        {{ card({ heading: page.card.heading, headingSize: "l", descriptionHtml: detailsHtml }) }}
+
+        {% include prototype.viewPath + "/includes/find-your-local-stop-smoking-service.html" %}
+        {% include prototype.viewPath + "/includes/benefits-of-stopping-smoking.html" %}
+        {% include prototype.viewPath + "/includes/help-stop-smoking.html" %}
+        {% include prototype.viewPath + "/includes/vaping-to-quit-smoking.html" %}
+        {% include prototype.viewPath + "/includes/smoking-anxiety-and-mood.html" %}
+        {% include prototype.viewPath + "/includes/help-and-support.html" %}
+
+        <h2 class="nhsuk-heading-m">More information</h2>
+        <p>Find more information on the <a href="https://www.nhs.uk/tests-and-treatments/lung-cancer-screening/">lung cancer screening programme</a> and on <a href="https://www.nhs.uk/tests-and-treatments/ct-scan/">CT scans</a>.</p>
+        <h2 class="nhsuk-heading-m">Help us improve this service</h2>
+        <p>Tell us about your experience using this service today.</p>
+        {{ button({ text: "Give feedback", href: "https://feedback.digital.nhs.uk/jfe/form/SV_d4MPGuH486oxASW" }) }}
+      {% else %}
+        {{ page.description | markdownToHtml | safe }}
+        {% include prototype.viewPath + "/includes/speak-to-a-gp.html" %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
