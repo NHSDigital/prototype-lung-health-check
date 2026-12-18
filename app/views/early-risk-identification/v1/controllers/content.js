@@ -27,3 +27,15 @@ exports.terms = renderMarkdownFile({
   fileName: 'terms',
   view: sharedView
 })
+
+exports.questionFlow = renderMarkdownFile({
+  directory: path.join(__dirname, '../docs'),
+  fileName: 'question-flow',
+  view: sharedView,
+  data: {
+    actions: { back: url('page-index') },
+    fullWidth: true
+  },
+  stripFirstHeading: true,
+  renderTemplate: false
+})

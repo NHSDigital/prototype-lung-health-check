@@ -45,6 +45,7 @@ router.get('/privacy-policy', sharedContent.privacy)
 router.get('/terms-of-use', content.terms)
 
 router.get('/page-index', content.pageIndex)
+router.get('/question-flow', content.questionFlow)
 router.get('/example/:profile/:page', content.example)
 
 module.exports = router

@@ -164,6 +164,18 @@ test('invalid dates, tobacco combinations, ages and breaks show errors', async (
   }
 })
 
+test('the page index links to the question and confirmation diagrams without changing answers', async () => {
+  const { visit } = session()
+  await visit('example/quit/check-your-answers', null, 'check-your-answers')
+  assert.ok((await visit('page-index')).includes(`href="${base}question-flow"`))
+  const flow = await visit('question-flow')
+  assert.ok(flow.includes(`href="${base}page-index"`))
+  assert.equal(flow.match(/class="app-mermaid mermaid"/g)?.length, 2)
+  assert.match(flow, /Age when you quit smoking/)
+  assert.match(flow, /Smoked for 30 years.*or more after breaks/)
+  assert.match(await visit('check-your-answers'), /when you quit smoking/)
+})
+
 test('the page index opens examples for all four results', async () => {
   const { visit } = session()
   const index = await visit('page-index')

@@ -40,6 +40,9 @@ Start at `/early-risk-identification/v1/start-page` or use
 `/early-risk-identification/v1/page-index` to try example answers and results.
 The NHS login and security code screens accept blank fields. Use fictional data.
 
+View the [question flow](app/views/early-risk-identification/v1/docs/question-flow.md)
+in the repository or open `/early-risk-identification/v1/question-flow` in the app.
+
 People outside the 55 to 74 age range, people who have never smoked and
 people who have smoked only a few times go straight to Check your answers.
 For everyone else, the prototype subtracts the starting age and any years
