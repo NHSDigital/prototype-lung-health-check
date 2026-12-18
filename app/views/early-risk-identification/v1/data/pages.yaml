@@ -1,0 +1,102 @@
+---
+pages:
+  - id: accept-terms
+    heading:
+      title: Accept terms of use
+    description: |
+      To continue, confirm that you have read and agree to the <a href="{{ prototype.path }}/terms-of-use" target="_blank" rel="noopener noreferrer">NHS {{ serviceName }} terms of use (opens in new tab)</a>
+    questions:
+      - accept-terms
+
+  - id: date-of-birth
+    questions:
+      - date-of-birth
+
+  - id: smoking-type
+    heading:
+      title: Tobacco smoking
+    description: |
+      Vaping and e-cigarettes are not included because they do not contain tobacco.
+
+      It does include mixing cannabis with any of the tobacco types listed below. This information will not be shared with your GP.
+    questions:
+      - smoking-type
+
+  - id: smoking-status
+    questions:
+      - smoking-status
+
+  - id: started-smoking
+    questions:
+      - started-smoking
+
+  - id: quit-smoking
+    questions:
+      - quit-smoking
+
+  - id: periods-stopped-smoking
+    heading:
+      title: Periods when you stopped smoking
+    description: |
+      If you stopped smoking more than once, tell us the total number of years you stopped smoking.
+    questions:
+      - periods-stopped-smoking
+
+  - id: confirmation-age
+    type: stop
+    heading:
+      title: You do not need lung cancer screening
+    description: |
+      NHS lung cancer screening is for people between the ages of 55 and 74.
+
+      According to the date of birth you have provided you are not in this age range.
+
+  - id: confirmation-smoking
+    type: stop
+    heading:
+      title: You do not need lung cancer screening
+    description: |
+      You told us you have never smoked or have smoked fewer than 100 cigarettes in your lifetime. This means you do not need NHS lung cancer screening.
+
+  - id: confirmation-higher
+    type: result
+    heading:
+      title: Your results
+    card:
+      heading: We recommend that you book an appointment for a lung scan
+      insetText: Based on the information you have provided we recommend that you call to book an appointment for a lung scan
+      sections:
+        - heading: About the appointment
+          description: |
+            At the appointment a [CT scan](https://www.nhs.uk/tests-and-treatments/ct-scan/) will take detailed pictures of your lungs. It is non-invasive and pain free. The scan is used to detect any abnormalities in your lungs.
+
+            For every 100 people who are scanned 2 people are diagnosed with lung cancer. The aim is to find lung cancer early. Early diagnosis can make lung cancer more treatable and make treatment more successful.
+
+            Your appointment will take place at your local hospital or a mobile unit in a convenient location such as a supermarket car park.
+        - heading: Book an appointment
+          description: |
+            Call [020 1234 1234](tel:02012341234) to book an appointment.
+
+  - id: confirmation-lower
+    type: result
+    heading:
+      title: Your results
+    card:
+      heading: You may benefit from further tests
+      insetText: Based on the information you have provided we recommend that you call us to book a lung health check
+      sections:
+        - heading: About the lung health check
+          description: |
+            Your appointment may be in person, by phone, or online.
+
+            A healthcare professional will ask about your health and lifestyle to find out more about your risk of lung cancer.
+        - heading: What happens after your lung health check
+          description: |
+            At the end of the lung health check, one of the 3 things will happen:
+
+            - No further action – if the lung health check suggests you are not at higher risk of developing lung cancer, then no further action is needed.
+            - Referral to your GP – if the lung health check finds problems with your breathing or lung health, you may be referred to your GP for a follow-up appointment.
+            - Offered a CT scan of your lungs – if the lung health check finds you're at a higher risk of developing lung cancer, you may be invited for a CT scan to take detailed pictures of your lungs.
+        - heading: Book your lung health check
+          description: |
+            Call [020 1234 1234](tel:02012341234) to book your lung health check.

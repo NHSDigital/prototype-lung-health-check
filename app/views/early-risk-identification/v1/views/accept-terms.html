@@ -1,0 +1,23 @@
+{% extends prototype.viewPath + "/layouts/main.html" %}
+{% set title = page.heading.title %}
+{% set question = page.questions[0] %}
+
+{% block content %}
+  {% include prototype.viewPath + "/includes/error-summary.html" %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      {% include prototype.viewPath + "/includes/page-heading.html" %}
+      {{ page.description | markdownToHtml | safe }}
+      <form method="post" action="{{ actions.next }}" novalidate>
+        {{ checkboxes({
+          idPrefix: question.input.id,
+          name: question.input.name,
+          items: question.items,
+          values: [data.answers[question.answerKey]],
+          errorMessage: errors[0] if errors.length
+        }) }}
+        {{ button({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

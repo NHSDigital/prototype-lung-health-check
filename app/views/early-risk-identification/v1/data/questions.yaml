@@ -1,0 +1,142 @@
+---
+questions:
+  - id: accept-terms
+    type: multiple
+    answerKey: acceptTerms
+    options:
+      - label: I agree
+        value: yes
+    errors:
+      required:
+        text: Confirm that you have read and agree to the terms of use
+
+  - id: date-of-birth
+    type: date
+    answerKey: dateOfBirth
+    input:
+      label: What is your date of birth?
+      hint: For example, 15 3 1964
+      items:
+        - answerKey: day
+          label: Day
+        - answerKey: month
+          label: Month
+        - answerKey: year
+          label: Year
+    errors:
+      required:
+        text: Enter your date of birth
+      invalid:
+        text: Enter a real date of birth
+      future:
+        text: Your date of birth must be in the past
+
+  - id: smoking-type
+    type: multiple
+    answerKey: smokingType
+    input:
+      label: Have you ever smoked any of the following types of tobacco?
+      hint: Select all that apply
+    options:
+      - label: Cigarettes
+        value: cigarettes
+      - label: Rolling tobacco, or roll-ups
+        value: rolling_tobacco
+      - label: Cigars
+        value: cigars
+      - label: Cigarillos
+        value: cigarillos
+        hint: Cafe Creme or Signature cigars, roughly the size of a cigarette
+      - label: Pipes
+        value: pipes
+      - label: Shisha
+        value: shisha
+        hint: Also known as hookah, narghile or waterpipes
+      - divider: or
+      - label: I have never smoked any of these types of tobacco
+        value: none
+        exclusive: true
+    errors:
+      required:
+        text: Select the types of tobacco you have smoked or select that you have never smoked
+      exclusive:
+        text: Select either the types of tobacco you have smoked or that you have never smoked
+
+  - id: smoking-status
+    type: single
+    answerKey: smokingStatus
+    input:
+      label: Do you currently smoke tobacco?
+    options:
+      - label: Yes, I currently smoke
+        value: current
+      - label: No, I quit smoking
+        value: quit
+      - label: I have only smoked tobacco a few times
+        value: few
+        hint: For example, fewer than 100 cigarettes in your lifetime
+    errors:
+      required:
+        text: Select whether you currently smoke tobacco
+
+  - id: started-smoking
+    type: text
+    answerKey: startAge
+    input:
+      label: How old were you when you started smoking?
+      hint: Give an estimate if you are not sure
+      prefix: Age
+      inputmode: numeric
+      classes: nhsuk-input--width-2
+    errors:
+      required:
+        text: Enter your age when you started smoking
+      invalid:
+        text: Enter your age as a whole number greater than 0
+      max:
+        text: The age you started smoking cannot be more than your current age
+
+  - id: quit-smoking
+    type: text
+    answerKey: quitAge
+    input:
+      label: How old were you when you quit smoking?
+      hint: Give an estimate if you are not sure
+      prefix: Age
+      inputmode: numeric
+      classes: nhsuk-input--width-2
+    errors:
+      required:
+        text: Enter your age when you quit smoking
+      invalid:
+        text: Enter your age as a whole number greater than 0
+      max:
+        text: The age you quit smoking cannot be more than your current age
+      min:
+        text: The age you quit smoking cannot be less than the age you started
+
+  - id: periods-stopped-smoking
+    type: single
+    answerKey: breaks
+    input:
+      label: Have you ever stopped smoking for periods of 1 year or longer?
+    options:
+      - label: Yes
+        value: yes
+        conditionalInput:
+          id: years-stopped
+          answerKey: yearsStopped
+          label: Enter the total number of years you stopped smoking
+          hint: Give an estimate if you are not sure
+          suffix: years
+          inputmode: numeric
+          classes: nhsuk-input--width-4
+      - label: No
+        value: no
+    errors:
+      required:
+        text: Select whether you ever stopped smoking for 1 year or longer
+      invalid:
+        text: Enter the total number of years as a whole number greater than 0
+      max:
+        text: The total years you stopped smoking cannot be longer than your smoking history

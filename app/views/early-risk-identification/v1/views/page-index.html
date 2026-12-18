@@ -1,0 +1,49 @@
+{% extends prototype.viewPath + "/layouts/main.html" %}
+{% set title = "Early risk identification – version 1" %}
+{% set base = prototype.path %}
+
+{% block beforeContent %}
+  {{ backLink({ text: "Early risk identification", href: "/early-risk-identification" }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1>{{ title }}</h1>
+      <h2 class="nhsuk-heading-m">Start and NHS login</h2>
+      <ul class="nhsuk-list">
+        <li><a href="{{ base }}/start-page">Start page</a></li>
+        <li><a href="{{ base }}/sign-in">Log in to your NHS account</a></li>
+        <li><a href="{{ base }}/security-code">Enter the security code</a></li>
+        <li><a href="{{ base }}/sign-in-agreement">Agree to share your NHS login information</a></li>
+        <li><a href="{{ base }}/sign-in-agreement-declined">Sharing declined</a></li>
+        <li><a href="{{ base }}/{{ terms.id }}">{{ terms.heading.title }}</a></li>
+      </ul>
+
+      <h2 class="nhsuk-heading-m">Questions</h2>
+      <p>The links below replace your version 1 answers with example answers.</p>
+      <ul class="nhsuk-list">
+        {% for page in pages %}
+          <li><a href="{{ base }}/example/quit/{{ page.id }}">{{ page.heading.title }}</a></li>
+        {% endfor %}
+      </ul>
+
+      <h2 class="nhsuk-heading-m">Check your answers and confirmation</h2>
+      <ul class="nhsuk-list nhsuk-list--spaced">
+        {% for profile, label in {
+          quit: "Former smoker, higher risk",
+          current: "Current smoker, lower risk",
+          age: "Outside the age range",
+          never: "Never smoked",
+          few: "Smoked a few times"
+        } %}
+          <li>
+            <strong>{{ label }}</strong><br>
+            <a href="{{ base }}/example/{{ profile }}/check-your-answers">Check your answers<span class="nhsuk-u-visually-hidden"> for {{ label }}</span></a>
+            or <a href="{{ base }}/example/{{ profile }}/confirmation">view confirmation<span class="nhsuk-u-visually-hidden"> for {{ label }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock %}

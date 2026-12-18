@@ -7,6 +7,7 @@ const router = express.Router()
 router.use('/assets/vendor/mermaid', express.static(path.join(__dirname, '..', 'node_modules', 'mermaid', 'dist')))
 
 router.use('/risk-assessment', require('./views/risk-assessment/routes'))
+router.use('/early-risk-identification', require('./views/early-risk-identification/routes'))
 
 // Keep shared research links and form submissions from the old URLs working.
 const legacyVersion = /^\/(?:risk-assessment\/)?prototype_(v(?:[1-3]|4(?:_[1-4])?))(?=\/|$)/
