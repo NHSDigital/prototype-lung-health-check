@@ -1,0 +1,46 @@
+{% extends prototype.viewPath + "/layouts/main.html" %}
+{% set title = serviceName %}
+
+{% block pageTitle %}{{ serviceName }} - NHS{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      {% include prototype.viewPath + "/includes/page-heading.html" %}
+
+      <p>Lung cancer screening aims to find lung cancer early, sometimes before you have symptoms. Early diagnosis can make lung cancer more treatable and make treatment more successful.</p>
+      <p>By asking you a few questions we can check if you might benefit from a lung scan.</p>
+
+      <p>You will be offered lung cancer screening if you are:</p>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>aged between 55 and 74</li>
+        <li>someone who smokes or used to smoke</li>
+        <li>registered with a GP</li>
+      </ul>
+
+      <h2 class="nhsuk-heading-m">What to expect</h2>
+      <p>We will ask you:</p>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>your date of birth</li>
+        <li>if you have ever smoked tobacco</li>
+        <li>how many years you smoked tobacco</li>
+      </ul>
+
+      <p>Once you have completed the questions one of 3 things will happen:</p>
+      <ul class="nhsuk-list nhsuk-list--bullet">
+        <li>we might recommend that you book an appointment for a CT scan of your lungs</li>
+        <li>we might need to have a phone call with you to ask for further information about your health and lifestyle before deciding if you would benefit from a CT scan of your lungs</li>
+        <li>you might not need to take any further action, for example if you have never smoked</li>
+      </ul>
+
+      {{ button({
+        text: "Continue",
+        href: prototype.path + "/sign-in",
+        classes: "nhsuk-button--login"
+      }) }}
+
+      <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-1">If you want to complete the questions by phone</h2>
+      <p>Call us on <a href="tel:{{ serviceTelephone | replace(' ', '') }}">{{ serviceTelephone }}</a> to complete the questions by phone.</p>
+    </div>
+  </div>
+{% endblock %}

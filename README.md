@@ -7,7 +7,7 @@ lung cancer screening. Open `/` to choose an area.
 | --- | --- | --- |
 | [Risk assessment](app/views/risk-assessment) | `/risk-assessment` | Versions 1 to 4.4 available |
 | [Eligibility checker](app/views/eligibility-checker) | `/eligibility-checker` | Planned |
-| [Early risk identification](app/views/early-risk-identification) | `/early-risk-identification` | Planned |
+| [Early risk identification](app/views/early-risk-identification) | `/early-risk-identification` | Version 1 available |
 
 Each area has its own folder under `app/views/` with an `index.html` landing page.
 
@@ -33,6 +33,36 @@ redirect to `/risk-assessment/v4_4/start-page`.
 
 Keep shared layouts in `app/views/layouts/`, assets in `app/assets/` and
 reusable helpers in `app/lib/`.
+
+## Early risk identification v1
+
+Start at `/early-risk-identification/v1/start-page` or use
+`/early-risk-identification/v1/page-index` to try example answers and results.
+The NHS login and security code screens accept blank fields. Use fictional data.
+
+View the [question flow](app/views/early-risk-identification/v1/docs/question-flow.md)
+in the repository or open `/early-risk-identification/v1/question-flow` in the app.
+
+People outside the 55 to 74 age range, people who have never smoked and
+people who have smoked only a few times go straight to Check your answers.
+For everyone else, the prototype subtracts the starting age and any years
+stopped from the current age or the age at quitting. At 30 years or more,
+it shows the lung scan result. Below 30 years, it shows the lung health
+check result. This rule is for prototype testing only.
+
+### Editing version 1
+
+In [early-risk-identification/v1](app/views/early-risk-identification/v1/),
+edit `data/pages.yaml` for question order, headings, introductory text and
+result cards. Each question page references one control in
+`data/questions.yaml`, which holds labels, hints, choices and error messages.
+Content changes appear on the next request. Restart the app after adding or
+renaming a page route.
+
+`controllers/question.js` handles the forms, Check your answers and results.
+`lib/journey.js` selects the relevant pages and clears answers after edits.
+`lib/eligibility.js` calculates the outcome. The login, question and support
+templates are shared with risk assessment v4.4.
 
 ## Current risk assessment prototype
 
